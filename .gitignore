@@ -1,0 +1,21 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Database dumps and backups
+database/backups/*.sql
+database/backups/*.dump
+database/backups/*.gz
+*.sql.gz
+*.dump
+
+# Node / tooling
+node_modules/
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
