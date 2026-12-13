@@ -19,3 +19,10 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+.env
+node_modules/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+*.dump
