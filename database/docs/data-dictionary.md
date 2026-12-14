@@ -22,6 +22,7 @@
 | `0008` | Performance & Integrity | Composite, partial, GIN & full-text indexes; partial unique constraints |
 | `0009` | Automation & Guards | `updated_at`, ref code generators, quote totals engine, state guard, payment sync, audit trail |
 | `0010` | Isolation & Security | Customer-safe views (`v_customer_proposal_lines`, `v_customer_proposals`) & RLS policies |
+| `0011` | Fix | Corrects `assign_reference_code()` so inserts into `suppliers`, `proposals` and `bookings` no longer fail |
 
 ## 3. Sensitive Column Isolation
 | Internal-Only Columns | Accessible To | Hidden From |

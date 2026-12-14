@@ -160,4 +160,11 @@ INSERT INTO public.rate_contracts (
     )
 ON CONFLICT (contract_code) DO NOTHING;
 
+-- Seeded suppliers use fixed codes SUP-00101..SUP-00103; move the sequence past them so
+-- trigger-generated codes for new suppliers do not collide.
+SELECT setval(
+    'public.supplier_code_seq',
+    GREATEST((SELECT last_value FROM public.supplier_code_seq), 103)
+);
+
 COMMIT;
