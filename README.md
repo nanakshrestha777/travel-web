@@ -7,6 +7,8 @@ Nepal Domestic Travel Website & Custom-Trip Operations Platform.
 
 - [database/](file:///c:/Users/hp/OneDrive/Desktop/Travel-web/database/README.md) — PostgreSQL 15+ schema, ordered migrations (`0001`–`0010`), Nepal pilot seed data, transactional SQL tests, backup/restore verification scripts, and ERD/state-machine documentation.
 - [api/](api/README.md) — REST API (Node.js 22, Express, `pg`) for the website, traveler accounts, and staff operations.
+- [frontend/](frontend/README.md) — ABS Tour website (Next.js, TypeScript). Home page only so far; tours and destinations come from the API.
+- [frontend-simple/](frontend-simple/README.md) — The same home page in plain HTML, CSS and JavaScript, kept as a backup.
 - [docker-compose.yml](file:///c:/Users/hp/OneDrive/Desktop/Travel-web/docker-compose.yml) — Local PostgreSQL 16 (`Asia/Kathmandu` timezone) and Adminer UI.
 - [.env.example](file:///c:/Users/hp/OneDrive/Desktop/Travel-web/.env.example) — Database connection template.
 

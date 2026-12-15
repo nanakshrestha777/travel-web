@@ -1,0 +1,407 @@
+/* ========== Colours: change the brand look here ========== */
+:root {
+  --color-text: #14213a;
+  --color-text-soft: #4d5970;
+  --color-background: #ffffff;
+  --color-tinted: #eaf1fb;
+  --color-dark: #0b2a63;
+  --color-accent: #c8102e;
+  --color-accent-hover: #a30d25;
+  --corner-radius: 10px;
+}
+
+/* ========== Basics ========== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* keeps headings clear of the sticky header */
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family: "Segoe UI", Ubuntu, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2 {
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+h3 { font-size: 1.25rem; line-height: 1.3; }
+
+a { color: inherit; }
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+:focus-visible {
+  outline: 3px solid #f2a900;
+  outline-offset: 3px;
+}
+
+/* ========== Shared pieces ========== */
+.container {
+  width: min(1200px, 100% - 40px);
+  margin: 0 auto;
+}
+
+.section { padding: clamp(48px, 8vw, 96px) 0; }
+.section-tinted { background: var(--color-tinted); }
+.section-dark { color: white; background: var(--color-dark); }
+
+.button {
+  display: inline-block;
+  padding: 13px 24px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--corner-radius);
+  color: white;
+  background: var(--color-accent);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--color-accent-hover);
+  background: var(--color-accent-hover);
+}
+
+.button-outline {
+  border-color: white;
+  background: transparent;
+}
+
+.button-outline:hover {
+  border-color: white;
+  color: var(--color-dark);
+  background: white;
+}
+
+.text-link {
+  padding: 10px 0;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  z-index: 20;
+  padding: 12px 16px;
+  background: white;
+}
+
+.skip-link:focus { top: 10px; }
+
+/* ========== Header ========== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: white;
+}
+
+.header-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+}
+
+.logo {
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.main-menu {
+  display: flex;
+  gap: 28px;
+}
+
+.main-menu a {
+  padding: 10px 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.main-menu a:hover { color: var(--color-accent); }
+
+/* ========== Hero ========== */
+.hero {
+  display: flex;
+  min-height: min(720px, 88vh);
+  color: white;
+  background: #0d4aa0 url("/images/hero-annapurna.jpg") center / cover;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(40px, 7vh, 72px);
+  padding-bottom: 40px;
+}
+
+.hero h1 { max-width: 15em; }
+
+.hero p {
+  max-width: 34em;
+  margin-top: 14px;
+  font-size: 1.15rem;
+}
+
+.tour-search {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 16px;
+  margin-top: auto; /* pushes the search box to the bottom of the hero */
+  padding: 20px;
+  border-radius: var(--corner-radius);
+  color: var(--color-text);
+  background: white;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.form-field select {
+  width: 100%;
+  height: 52px;
+  padding: 0 12px;
+  border: 1px solid #8793a8;
+  border-radius: var(--corner-radius);
+  color: inherit;
+  background: white;
+  font: inherit;
+}
+
+/* ========== Destinations ========== */
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* First row has two wide photos, second row has three. */
+.destination-card {
+  position: relative;
+  grid-column: span 2;
+  height: 270px;
+  overflow: hidden;
+  border-radius: var(--corner-radius);
+  color: white;
+  background: var(--color-dark);
+  text-decoration: none;
+}
+
+.destination-card:nth-child(-n + 2) {
+  grid-column: span 3;
+  height: 350px;
+}
+
+.destination-card img {
+  height: 100%;
+  transition: transform 0.4s;
+}
+
+.destination-card:hover img { transform: scale(1.04); }
+
+.destination-text {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 64px 20px 16px;
+  background: linear-gradient(transparent, rgb(6 20 48 / 88%));
+}
+
+.destination-text strong {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+/* ========== Tours ========== */
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+}
+
+.section-note {
+  margin-top: 8px;
+  color: var(--color-text-soft);
+}
+
+.tour-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.tour-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--corner-radius);
+  background: white;
+}
+
+.tour-card img { height: 200px; }
+
+.tour-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+}
+
+.tour-facts {
+  color: var(--color-text-soft);
+  font-size: 0.95rem;
+}
+
+.tour-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.tour-price strong {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.tour-footer a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ========== How it works ========== */
+.step-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step-list li { counter-increment: step; }
+
+.step-list li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-accent);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.step-list p {
+  margin-top: 6px;
+  color: var(--color-text-soft);
+}
+
+/* ========== Contact and footer ========== */
+.contact-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.contact-content p {
+  max-width: 34em;
+  margin-top: 10px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.site-footer {
+  padding: 28px 0;
+  color: #d5dff0;
+  background: #071d46;
+  font-size: 0.95rem;
+}
+
+.site-footer summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+/* ========== Tablets and phones ========== */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 110px; }
+
+  .header-content { padding: 8px 0 2px; }
+
+  .main-menu {
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    font-size: 0.92rem;
+  }
+
+  .tour-search,
+  .step-list {
+    grid-template-columns: 1fr;
+  }
+
+  .step-list { gap: 28px; }
+
+  .destination-card,
+  .destination-card:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+    height: 230px;
+  }
+}
+
+/* Respect visitors who turn off animations on their device. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .destination-card img { transition: none; }
+}

@@ -1,0 +1,43 @@
+import Image from "next/image";
+import Link from "next/link";
+import { getDestinationPhoto } from "@/data/destinationPhotos";
+import type { Destination } from "@/lib/api";
+
+// Clicking a destination shows only its tours.
+export function Destinations({ destinations }: { destinations: Destination[] }) {
+  return (
+    <section className="section" id="destinations">
+      <div className="container">
+        <h2>Places to start</h2>
+        {destinations.length === 0 && (
+          <p className="section-note">Destinations can’t be shown right now. Please try again soon.</p>
+        )}
+        <div className="destination-grid">
+          {destinations.map((destination) => {
+            const photo = getDestinationPhoto(destination.slug);
+
+            return (
+              <Link
+                className="destination-card"
+                href={`/?destination=${destination.slug}#tours`}
+                key={destination.id}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.description}
+                  width={960}
+                  height={640}
+                  sizes="(max-width: 760px) 100vw, 600px"
+                />
+                <span className="destination-text">
+                  <strong>{destination.name}</strong>{" "}
+                  {destination.best_season && `Best ${destination.best_season}`}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
