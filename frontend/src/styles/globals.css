@@ -531,7 +531,18 @@ img {
   margin: 20px 0 24px;
 }
 
-.fact-list dt { color: var(--color-text-soft); }
+.fact-row { display: contents; }
+.fact-list dt { color: var(--color-text-soft); text-transform: capitalize; }
+.price-box-title { font-size: 1.3rem; }
+
+.safety-note {
+  padding: 20px 24px;
+  border-left: 4px solid #f2a900;
+  border-radius: var(--corner-radius);
+  background: #fff8e6;
+}
+
+.safety-note h2 { margin-bottom: 8px; font-size: 1.25rem; }
 .fact-list dd { margin: 0; font-weight: 600; }
 .price-box .button { width: 100%; }
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getDestinationPhoto } from "@/data/destinationPhotos";
 import type { Destination } from "@/lib/api";
 
-// Clicking a destination shows only its tours.
+// Clicking a destination opens its own page with its tours.
 export function Destinations({ destinations }: { destinations: Destination[] }) {
   return (
     <section className="section" id="destinations">
@@ -19,7 +19,7 @@ export function Destinations({ destinations }: { destinations: Destination[] }) 
             return (
               <Link
                 className="destination-card"
-                href={`/?destination=${destination.slug}#tours`}
+                href={`/destinations/${destination.slug}`}
                 key={destination.id}
               >
                 <Image
