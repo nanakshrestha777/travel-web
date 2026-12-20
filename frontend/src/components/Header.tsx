@@ -11,6 +11,7 @@ export function Header() {
           <Link href="/#destinations">Destinations</Link>
           <Link href="/#tours">Tours</Link>
           <Link href="/#how-it-works">How it works</Link>
+          <Link href="/plan-trip">Plan a trip</Link>
           <Link href="/#contact">Contact</Link>
         </nav>
       </div>

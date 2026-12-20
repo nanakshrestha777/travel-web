@@ -91,7 +91,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
                   </div>
                 ))}
               </dl>
-              <Link className="button" href="/#contact">
+              <Link className="button" href={`/plan-trip?destination=${destination.slug}`}>
                 Plan a trip here
               </Link>
             </aside>
@@ -104,7 +104,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
           <h2>Tours in {destination.name}</h2>
           {destination.packages.length === 0 ? (
             <p className="section-note">
-              No tours here yet. <Link href="/#contact">Contact us</Link> and we can plan one for you.
+              No tours here yet. <Link href={`/plan-trip?destination=${destination.slug}`}>Tell us your plans</Link> and we can make one for you.
             </p>
           ) : (
             <div className="tour-grid">

@@ -135,7 +135,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
                 </>
               )}
             </dl>
-            <Link className="button" href="/#contact">
+            <Link className="button" href={`/plan-trip?tour=${tour.slug}`}>
               Ask about this tour
             </Link>
           </aside>

@@ -144,6 +144,7 @@ img {
 
 .main-menu a {
   padding: 10px 0;
+  white-space: nowrap;
   font-weight: 600;
   text-decoration: none;
 }
@@ -675,13 +676,14 @@ img {
 
 /* ========== Tablets and phones ========== */
 @media (max-width: 760px) {
-  html { scroll-padding-top: 110px; }
+  html { scroll-padding-top: 140px; }
 
   .header-content { padding: 8px 0 2px; }
 
   .main-menu {
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0 18px;
     width: 100%;
     font-size: 0.92rem;
   }
