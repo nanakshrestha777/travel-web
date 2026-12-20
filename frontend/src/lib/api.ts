@@ -19,6 +19,7 @@ export type Destination = {
 
 export type Tour = {
   id: string;
+  slug: string;
   title: string;
   summary: string | null;
   destination_slug: string;
@@ -67,4 +68,90 @@ export function getTours(search: TourSearch): Promise<Tour[] | null> {
   }
 
   return getList<Tour>("/packages", filters);
+}
+
+// ---------- Detail pages ----------
+
+export type ItineraryDay = {
+  day_number: number;
+  title: string;
+  description: string | null;
+  meals_included: string[];
+  overnight_location: string | null;
+};
+
+export type Review = {
+  id: string;
+  rating: number;
+  title: string | null;
+  comment: string | null;
+  reviewer_name: string;
+  is_verified_booking: boolean;
+  published_at: string | null;
+};
+
+export type TourDetail = Tour & {
+  destination_name: string;
+  duration_nights: number | null;
+  theme: string | null;
+  best_season: string | null;
+  highlights: string[];
+  inclusions: string[];
+  exclusions: string[];
+  avg_rating: string; // the database sends this number as text, for example "4.50"
+  review_count: string;
+  itinerary: ItineraryDay[];
+  reviews: Review[];
+};
+
+export type DestinationDetail = Destination & {
+  region: string | null;
+  summary: string | null;
+  safety_info: string | null;
+  practical_info: Record<string, unknown>;
+  packages: Tour[];
+};
+
+// "missing" means the API answered that nothing has this address; null means the API could not be reached.
+export type DetailResult<Item> = Item | "missing" | null;
+
+// Slugs only ever hold small letters, numbers and dashes. Anything else is refused
+// before it is sent to the API, so a strange address can never change the API request.
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function isSlug(value: string): boolean {
+  return value.length <= 120 && slugPattern.test(value);
+}
+
+async function getOne<Item>(path: string, slug: string): Promise<DetailResult<Item>> {
+  if (!isSlug(slug)) {
+    return "missing";
+  }
+
+  try {
+    const response = await fetch(`${apiUrl}${path}/${encodeURIComponent(slug)}`, {
+      next: { revalidate: secondsToRemember },
+      signal: AbortSignal.timeout(longestWaitInMilliseconds),
+    });
+
+    if (response.status === 404) {
+      return "missing";
+    }
+    if (!response.ok) {
+      throw new Error(`The API answered with status ${response.status}`);
+    }
+
+    return (await response.json()) as Item;
+  } catch (error) {
+    console.error(`Could not load ${path}/${slug} from the API:`, error);
+    return null;
+  }
+}
+
+export function getTourDetail(slug: string): Promise<DetailResult<TourDetail>> {
+  return getOne<TourDetail>("/packages", slug);
+}
+
+export function getDestinationDetail(slug: string): Promise<DetailResult<DestinationDetail>> {
+  return getOne<DestinationDetail>("/destinations", slug);
 }

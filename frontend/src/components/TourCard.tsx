@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { getDestinationPhoto } from "@/data/destinationPhotos";
 import type { Tour } from "@/lib/api";
 import { capitalize, formatDays, formatGroupSize, formatPrice } from "@/lib/format";
@@ -23,7 +24,7 @@ export function TourCard({ tour }: { tour: Tour }) {
           <p className="tour-price">
             From <strong>{formatPrice(tour.base_price_paisa, tour.currency)}</strong>
           </p>
-          <a href="#contact">Ask about this tour</a>
+          <Link href={`/tours/${tour.slug}`}>See tour details</Link>
         </div>
       </div>
     </article>
