@@ -7,6 +7,7 @@ import { PageBanner } from "@/components/PageBanner";
 import { TourCard } from "@/components/TourCard";
 import { getDestinationPhoto } from "@/data/destinationPhotos";
 import { getDestinationDetail } from "@/lib/api";
+import { capitalize } from "@/lib/format";
 
 // Known travel facts get a friendly label and unit. Others are shown with their key turned into words.
 const factLabels: Record<string, [label: string, unit: string]> = {
@@ -19,7 +20,7 @@ function readFacts(practicalInfo: Record<string, unknown>): [string, string][] {
   return Object.entries(practicalInfo)
     .filter(([, value]) => typeof value === "string" || typeof value === "number")
     .map(([key, value]) => {
-      const [label, unit] = factLabels[key] ?? [key.replaceAll("_", " "), ""];
+      const [label, unit] = factLabels[key] ?? [capitalize(key.replaceAll("_", " ")), ""];
       const text = typeof value === "number" ? value.toLocaleString("en-US") : String(value);
       return [label, text + unit];
     });

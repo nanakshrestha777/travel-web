@@ -532,7 +532,7 @@ img {
 }
 
 .fact-row { display: contents; }
-.fact-list dt { color: var(--color-text-soft); text-transform: capitalize; }
+.fact-list dt { color: var(--color-text-soft); }
 .price-box-title { font-size: 1.3rem; }
 
 .safety-note {
