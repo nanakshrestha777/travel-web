@@ -33,6 +33,24 @@ services:
     environment:
       ADMINER_DEFAULT_SERVER: postgres
 
+  # Background jobs and limits on OTP requests. Port 6380 on this computer only.
+  redis:
+    image: redis:7-alpine
+    container_name: travel_web_redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6380:6379"
+
+  # Catches emails sent while developing; open http://localhost:8026 to read them.
+  # Ports 8026 and 1026 so it can run beside other projects' Mailpit.
+  mailpit:
+    image: axllent/mailpit
+    container_name: travel_web_mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8026:8025"
+      - "127.0.0.1:1026:1025"
+
 volumes:
   postgres_data:
     driver: local
