@@ -568,6 +568,111 @@ img {
 .fact-list dd { margin: 0; font-weight: 600; }
 .price-box .button { width: 100%; }
 
+/* ========== Plan your trip form ========== */
+.enquiry-form fieldset {
+  margin: 0 0 32px;
+  padding: 0;
+  border: 0;
+}
+
+.enquiry-form legend {
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.enquiry-form .form-field { margin-bottom: 18px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.enquiry-form input:not([type="checkbox"]),
+.enquiry-form textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px;
+  border: 1px solid #8793a8;
+  border-radius: var(--corner-radius);
+  color: inherit;
+  background: white;
+  font: inherit;
+}
+
+.enquiry-form [aria-invalid="true"] { border-color: var(--color-accent); }
+
+.optional {
+  color: var(--color-text-soft);
+  font-weight: 400;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #c3cddd;
+  border-radius: var(--corner-radius);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--color-dark);
+  background: var(--color-tinted);
+}
+
+.choice input { width: 18px; height: 18px; accent-color: var(--color-dark); }
+
+.field-error {
+  margin-top: 6px;
+  color: var(--color-accent);
+  font-size: 0.95rem;
+}
+
+.form-message {
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border-radius: var(--corner-radius);
+  color: var(--color-accent-hover);
+  background: #fdecee;
+  font-weight: 600;
+}
+
+.enquiry-form .button { margin-top: 16px; }
+.enquiry-form .button:disabled { opacity: 0.6; cursor: wait; }
+
+.form-done {
+  padding: 32px;
+  border-radius: var(--corner-radius);
+  background: var(--color-tinted);
+}
+
+.form-done p { margin-top: 12px; }
+
+/* Keeps the robot trap off screen without hiding it from robots. */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ========== Tablets and phones ========== */
 @media (max-width: 760px) {
   html { scroll-padding-top: 110px; }
@@ -584,7 +689,8 @@ img {
   .tour-search,
   .step-list,
   .detail-layout,
-  .included-columns {
+  .included-columns,
+  .form-row {
     grid-template-columns: 1fr;
   }
 
