@@ -1,24 +1,56 @@
-# Local development. Ports avoid the NIFN stack so both can run together.
-services:
-  db:
-    image: postgres:17-alpine
-    environment:
-      POSTGRES_USER: travel
-      POSTGRES_PASSWORD: travel
-      POSTGRES_DB: travel
-    ports: ["127.0.0.1:5433:5432"]
-    volumes: [db:/var/lib/postgresql/data]
-    healthcheck:
-      test: pg_isready -U travel
-      interval: 5s
+name: travel-web-database
 
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: travel_web_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-travel_web_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-travel_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_strong_local_password}
+      TZ: Asia/Kathmandu
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-travel_admin} -d ${POSTGRES_DB:-travel_web_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  adminer:
+    image: adminer:4
+    container_name: travel_web_adminer
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${ADMINER_PORT:-8080}:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+
+  # Background jobs and limits on OTP requests. Port 6380 on this computer only.
   redis:
     image: redis:7-alpine
-    ports: ["127.0.0.1:6380:6379"]
+    container_name: travel_web_redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6380:6379"
 
+  # Catches emails sent while developing; open http://localhost:8026 to read them.
+  # Ports 8026 and 1026 so it can run beside other projects' Mailpit.
   mailpit:
     image: axllent/mailpit
-    ports: ["127.0.0.1:8026:8025", "127.0.0.1:1026:1025"]
+    container_name: travel_web_mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8026:8025"
+      - "127.0.0.1:1026:1025"
 
 volumes:
-  db:
+  postgres_data:
+    driver: local

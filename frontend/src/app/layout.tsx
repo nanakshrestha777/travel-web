@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { connection } from "next/server";
+import type { ReactNode } from "react";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import "@/styles/globals.css";
+
+export const metadata: Metadata = {
+  title: "ABS Tour | Tours across Nepal",
+  description: "Short guided tours to Pokhara, Chitwan, Lumbini, Mustang and Ilam with ABS Tour.",
+};
+
+// The header and footer here appear on every page.
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // Build each page when it is visited, so it gets its own security code (see src/proxy.ts).
+  await connection();
+
+  return (
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
+        <Header />
+        <main id="main-content">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

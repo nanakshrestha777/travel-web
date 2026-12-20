@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Security: the browser may only load files that come from this website. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>ABS Tour | Tours across Nepal</title>
+  <meta name="description" content="Short guided tours to Pokhara, Chitwan, Lumbini, Mustang and Ilam with ABS Tour.">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ========== Header ========== -->
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="#top">ABS Tour</a>
+      <nav class="main-menu" aria-label="Main menu">
+        <a href="#destinations">Destinations</a>
+        <a href="#tours">Tours</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ========== Hero and tour search ========== -->
+    <section class="hero" id="top">
+      <div class="container hero-content">
+        <h1>Where in Nepal do you want to go?</h1>
+        <p>Lakes, jungle, tea hills and high desert, on guided trips of two to six days.</p>
+
+        <form class="tour-search" id="tour-search-form" action="#tours">
+          <div class="form-field">
+            <label for="destination-select">Destination</label>
+            <select id="destination-select">
+              <option value="all">Anywhere in Nepal</option>
+              <option value="pokhara">Pokhara</option>
+              <option value="chitwan">Chitwan</option>
+              <option value="lumbini">Lumbini</option>
+              <option value="mustang">Mustang</option>
+              <option value="ilam">Ilam</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="max-days-select">Trip length</label>
+            <select id="max-days-select">
+              <option value="all">Any length</option>
+              <option value="3">Up to 3 days</option>
+              <option value="4">Up to 4 days</option>
+              <option value="6">Up to 6 days</option>
+            </select>
+          </div>
+          <button class="button" type="submit">Find tours</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== Destinations ========== -->
+    <!-- Clicking a destination shows only its tours (see js/main.js). -->
+    <section class="section" id="destinations">
+      <div class="container">
+        <h2>Five places to start</h2>
+        <div class="destination-grid">
+          <a class="destination-card" href="#tours" data-destination="pokhara">
+            <img src="images/pokhara.jpg" alt="Machapuchare peak above the green hills beside Phewa Lake" loading="lazy">
+            <span class="destination-text"><strong>Pokhara</strong> Best September to November, March to May</span>
+          </a>
+          <a class="destination-card" href="#tours" data-destination="chitwan">
+            <img src="images/chitwan.jpg" alt="One-horned rhinoceros with her calf in the grass" loading="lazy">
+            <span class="destination-text"><strong>Chitwan</strong> Best October to March</span>
+          </a>
+          <a class="destination-card" href="#tours" data-destination="lumbini">
+            <img src="images/lumbini.jpg" alt="White Maya Devi Temple reflected in the sacred pond" loading="lazy">
+            <span class="destination-text"><strong>Lumbini</strong> Best October to March</span>
+          </a>
+          <a class="destination-card" href="#tours" data-destination="mustang">
+            <img src="images/mustang.jpg" alt="Stone houses of Kagbeni village below snowy mountains" loading="lazy">
+            <span class="destination-text"><strong>Mustang</strong> Best April to June, September to November</span>
+          </a>
+          <a class="destination-card" href="#tours" data-destination="ilam">
+            <img src="images/ilam.jpg" alt="Visitors walking along a ridge of tea bushes in Kanyam" loading="lazy">
+            <span class="destination-text"><strong>Ilam</strong> Best March to May, September to December</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Tours ========== -->
+    <!-- To add a tour: copy one <article>, then change its text, data-destination and data-days. -->
+    <section class="section section-tinted" id="tours">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Popular tours</h2>
+          <button class="text-button" id="show-all-button" type="button" hidden>Show all tours</button>
+        </div>
+        <p id="search-result" role="status">Prices are per person. Sample tours and prices, to be confirmed.</p>
+
+        <div class="tour-grid">
+          <article class="tour-card" data-destination="pokhara" data-days="3">
+            <img src="images/pokhara.jpg" alt="" loading="lazy">
+            <div class="tour-details">
+              <p class="tour-facts">3 days · Easy · 2 to 12 people</p>
+              <h3>Pokhara Lakeside and Sarangkot</h3>
+              <p>Sunrise over the Annapurna range, a boat on Phewa Lake and Davis Falls.</p>
+              <div class="tour-footer">
+                <p class="tour-price">From <strong>NPR 18,500</strong></p>
+                <a href="#contact">Ask about this tour</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tour-card" data-destination="chitwan" data-days="3">
+            <img src="images/chitwan.jpg" alt="" loading="lazy">
+            <div class="tour-details">
+              <p class="tour-facts">3 days · Easy · 2 to 10 people</p>
+              <h3>Chitwan Wildlife Safari</h3>
+              <p>Jeep safari, a canoe ride on the Rapti River and a Tharu cultural evening.</p>
+              <div class="tour-footer">
+                <p class="tour-price">From <strong>NPR 21,500</strong></p>
+                <a href="#contact">Ask about this tour</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tour-card" data-destination="lumbini" data-days="2">
+            <img src="images/lumbini.jpg" alt="" loading="lazy">
+            <div class="tour-details">
+              <p class="tour-facts">2 days · Easy · 2 to 12 people</p>
+              <h3>Lumbini Sacred Garden</h3>
+              <p>Maya Devi Temple, the Ashoka Pillar and the monasteries by bicycle.</p>
+              <div class="tour-footer">
+                <p class="tour-price">From <strong>NPR 12,500</strong></p>
+                <a href="#contact">Ask about this tour</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tour-card" data-destination="mustang" data-days="6">
+            <img src="images/mustang.jpg" alt="" loading="lazy">
+            <div class="tour-details">
+              <p class="tour-facts">6 days · Moderate · 2 to 8 people</p>
+              <h3>Lower Mustang and Muktinath</h3>
+              <p>Kagbeni, Marpha and Muktinath temple along the Kali Gandaki valley.</p>
+              <div class="tour-footer">
+                <p class="tour-price">From <strong>NPR 42,000</strong></p>
+                <a href="#contact">Ask about this tour</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tour-card" data-destination="ilam" data-days="4">
+            <img src="images/ilam.jpg" alt="" loading="lazy">
+            <div class="tour-details">
+              <p class="tour-facts">4 days · Easy · 2 to 10 people</p>
+              <h3>Ilam Tea Hills Homestay</h3>
+              <p>Kanyam tea gardens, sunrise at Shree Antu and nights with a local family.</p>
+              <div class="tour-footer">
+                <p class="tour-price">From <strong>NPR 24,000</strong></p>
+                <a href="#contact">Ask about this tour</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== How it works ========== -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <h2>How it works</h2>
+        <ol class="step-list">
+          <li>
+            <h3>Choose a tour</h3>
+            <p>Search by place and trip length, and compare prices before you talk to anyone.</p>
+          </li>
+          <li>
+            <h3>Tell us your dates</h3>
+            <p>Call or email with your dates and the number of travellers.</p>
+          </li>
+          <li>
+            <h3>Confirm and travel</h3>
+            <p>We check rooms and transport first. You pay after your trip is confirmed.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== Contact ========== -->
+    <!-- TODO: replace the sample phone number and email with the real ones. -->
+    <section class="section section-dark" id="contact">
+      <div class="container contact-content">
+        <div>
+          <h2>Plan your trip with us</h2>
+          <p>Tell us where, when and how many people. Sample contact details are shown for now.</p>
+        </div>
+        <div class="contact-links">
+          <a class="button" href="tel:+97715550100">Call 01-5550100</a>
+          <a class="button button-outline" href="mailto:info@example.com">info@example.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== Footer ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 ABS Tour, Nepal</p>
+      <!-- The photo licences require these credits. Keep them while the photos are used. -->
+      <details>
+        <summary>Photo credits</summary>
+        <p>All photos are from Wikimedia Commons, resized, and cropped to fit the page.</p>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:View_of_Annapurna_South_and_Machapuchare_from_Sarangkot,_Nepal-WLV-1659.jpg">Annapurna range</a> by Bijay Chaurasia, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Phewa_lake_in_Pokhara_(16093216252).jpg">Pokhara</a> by Jean-Marie Hullot, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Greater_one-horned_rhinoceros_at_Chitwan.jpg">Chitwan</a> by Aditya Pal, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Lumbini_Maya_Devi_Temple_1.jpg">Lumbini</a> by Rangan Datta Wiki, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Kagbeni_Mustang-WLV-0741.jpg">Mustang</a> by Bijay Chaurasia, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Kanyam_tea_garden_Nepal.jpg">Ilam</a> by Kankai Desk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        </ul>
+      </details>
+    </div>
+  </footer>
+</body>
+</html>
