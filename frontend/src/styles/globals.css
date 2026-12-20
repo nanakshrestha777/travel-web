@@ -391,6 +391,28 @@ img {
   background: linear-gradient(160deg, #0b2a63 0%, #123d86 60%, #1b4f9e 100%);
 }
 
+/* The three.js mountains fill the banner behind the text. */
+.mountain-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mountain-backdrop canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Darkens the left side so the white title stays easy to read over the mountains. */
+.page-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(11 42 99 / 85%) 0%, rgb(11 42 99 / 35%) 60%, transparent 100%);
+  pointer-events: none;
+}
+
 .page-banner-content {
   position: relative; /* stays above the background animation */
   z-index: 1;
