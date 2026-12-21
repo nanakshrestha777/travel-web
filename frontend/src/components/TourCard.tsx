@@ -7,13 +7,15 @@ import { capitalize, formatDays, formatGroupSize, formatPrice } from "@/lib/form
 export function TourCard({ tour }: { tour: Tour }) {
   return (
     <article className="tour-card" data-reveal>
-      <Image
-        src={getDestinationPhoto(tour.destination_slug).src}
-        alt=""
-        width={960}
-        height={640}
-        sizes="(max-width: 760px) 100vw, 400px"
-      />
+      <div className="tour-card-photo">
+        <Image
+          src={getDestinationPhoto(tour.destination_slug).src}
+          alt=""
+          width={960}
+          height={640}
+          sizes="(max-width: 760px) 100vw, 400px"
+        />
+      </div>
       <div className="tour-details">
         <p className="tour-facts">
           {formatDays(tour.duration_days)} · {capitalize(tour.difficulty)} · {formatGroupSize(tour)}
@@ -24,7 +26,10 @@ export function TourCard({ tour }: { tour: Tour }) {
           <p className="tour-price">
             From <strong>{formatPrice(tour.base_price_paisa, tour.currency)}</strong>
           </p>
-          <Link href={`/tours/${tour.slug}`}>See tour details</Link>
+          {/* This link also covers the whole card, so the card can be clicked anywhere. */}
+          <Link className="tour-card-link" href={`/tours/${tour.slug}`}>
+            See tour details <span className="link-arrow" aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </article>

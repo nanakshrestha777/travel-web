@@ -33,6 +33,9 @@ export function Destinations({ destinations }: { destinations: Destination[] }) 
                 <span className="destination-text">
                   <strong>{destination.name}</strong>{" "}
                   {destination.best_season && `Best ${destination.best_season}`}
+                  <span className="destination-more" aria-hidden="true">
+                    See tours <span className="link-arrow">→</span>
+                  </span>
                 </span>
               </Link>
             );

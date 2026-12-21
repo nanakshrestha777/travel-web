@@ -68,6 +68,7 @@ img {
 
 .button {
   display: inline-block;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
   padding: 13px 24px;
   border: 2px solid var(--color-accent);
   border-radius: var(--corner-radius);
@@ -83,6 +84,16 @@ img {
 .button:hover {
   border-color: var(--color-accent-hover);
   background: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(200 16 46 / 25%);
+}
+
+.button:active { transform: none; box-shadow: none; }
+
+/* The little arrow on links slides forward on hover. */
+.link-arrow {
+  display: inline-block;
+  transition: transform 0.25s;
 }
 
 .button-outline {
@@ -216,6 +227,7 @@ img {
 .destination-card {
   position: relative;
   grid-column: span 2;
+  transition: transform 0.35s, box-shadow 0.35s;
   height: 270px;
   overflow: hidden;
   border-radius: var(--corner-radius);
@@ -231,10 +243,42 @@ img {
 
 .destination-card img {
   height: 100%;
-  transition: transform 0.4s;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.destination-card:hover img { transform: scale(1.04); }
+.destination-card:hover,
+.destination-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgb(11 42 99 / 25%);
+}
+
+.destination-card:hover img,
+.destination-card:focus-visible img { transform: scale(1.07); }
+
+.destination-more {
+  display: block;
+  margin-top: 6px;
+  color: #ffd27a;
+  font-weight: 600;
+}
+
+.destination-card:hover .link-arrow,
+.destination-card:focus-visible .link-arrow { transform: translateX(5px); }
+
+/* On a mouse, "See tours" slides up only when the card is pointed at. */
+@media (hover: hover) {
+  .destination-more {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .destination-card:hover .destination-more,
+  .destination-card:focus-visible .destination-more {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 .destination-text {
   position: absolute;
@@ -271,14 +315,40 @@ img {
 }
 
 .tour-card {
+  position: relative;
   display: flex;
+  transition: transform 0.35s, box-shadow 0.35s;
   flex-direction: column;
   overflow: hidden;
   border-radius: var(--corner-radius);
   background: white;
 }
 
-.tour-card img { height: 200px; }
+.tour-card:hover,
+.tour-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgb(11 42 99 / 16%);
+}
+
+.tour-card-photo { overflow: hidden; }
+
+.tour-card img {
+  height: 200px;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tour-card:hover img,
+.tour-card:focus-within img { transform: scale(1.07); }
+
+/* Stretches the link over the whole card. */
+.tour-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tour-card:hover .link-arrow,
+.tour-card:focus-within .link-arrow { transform: translateX(5px); }
 
 .tour-details {
   display: flex;
@@ -714,5 +784,28 @@ img {
 /* Respect visitors who turn off animations on their device. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .destination-card img { transition: none; }
+  .button,
+  .link-arrow,
+  .destination-card,
+  .destination-card img,
+  .destination-more,
+  .tour-card,
+  .tour-card img {
+    transition: none;
+  }
+
+  .button:hover,
+  .destination-card:hover,
+  .destination-card:focus-visible,
+  .tour-card:hover,
+  .tour-card:focus-within {
+    transform: none;
+  }
+
+  .destination-card:hover img,
+  .destination-card:focus-visible img,
+  .tour-card:hover img,
+  .tour-card:focus-within img {
+    transform: none;
+  }
 }
