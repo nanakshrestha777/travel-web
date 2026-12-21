@@ -73,7 +73,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
             />
             {destination.summary && <p className="detail-lead">{destination.summary}</p>}
             {destination.safety_info && (
-              <div className="detail-block safety-note">
+              <div data-reveal className="detail-block safety-note">
                 <h2>Before you go</h2>
                 <p>{destination.safety_info}</p>
               </div>
@@ -101,7 +101,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
 
       <section className="section section-tinted">
         <div className="container">
-          <h2>Tours in {destination.name}</h2>
+          <h2 data-reveal>Tours in {destination.name}</h2>
           {destination.packages.length === 0 ? (
             <p className="section-note">
               No tours here yet. <Link href={`/plan-trip?destination=${destination.slug}`}>Tell us your plans</Link> and we can make one for you.

@@ -707,6 +707,10 @@ img {
   }
 }
 
+/* ========== Scroll reveal (see ScrollReveal.tsx) ========== */
+/* Only ever set by the script, for things still below the screen. */
+.reveal-pending:not([data-reveal="trail"]) { opacity: 0; }
+
 /* Respect visitors who turn off animations on their device. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

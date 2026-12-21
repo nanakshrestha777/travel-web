@@ -6,7 +6,7 @@ import { capitalize, formatDays, formatGroupSize, formatPrice } from "@/lib/form
 
 export function TourCard({ tour }: { tour: Tour }) {
   return (
-    <article className="tour-card">
+    <article className="tour-card" data-reveal>
       <Image
         src={getDestinationPhoto(tour.destination_slug).src}
         alt=""
