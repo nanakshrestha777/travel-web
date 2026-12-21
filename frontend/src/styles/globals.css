@@ -68,6 +68,7 @@ img {
 
 .button {
   display: inline-block;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
   padding: 13px 24px;
   border: 2px solid var(--color-accent);
   border-radius: var(--corner-radius);
@@ -83,6 +84,16 @@ img {
 .button:hover {
   border-color: var(--color-accent-hover);
   background: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(200 16 46 / 25%);
+}
+
+.button:active { transform: none; box-shadow: none; }
+
+/* The little arrow on links slides forward on hover. */
+.link-arrow {
+  display: inline-block;
+  transition: transform 0.25s;
 }
 
 .button-outline {
@@ -216,6 +227,7 @@ img {
 .destination-card {
   position: relative;
   grid-column: span 2;
+  transition: transform 0.35s, box-shadow 0.35s;
   height: 270px;
   overflow: hidden;
   border-radius: var(--corner-radius);
@@ -231,10 +243,42 @@ img {
 
 .destination-card img {
   height: 100%;
-  transition: transform 0.4s;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.destination-card:hover img { transform: scale(1.04); }
+.destination-card:hover,
+.destination-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgb(11 42 99 / 25%);
+}
+
+.destination-card:hover img,
+.destination-card:focus-visible img { transform: scale(1.07); }
+
+.destination-more {
+  display: block;
+  margin-top: 6px;
+  color: #ffd27a;
+  font-weight: 600;
+}
+
+.destination-card:hover .link-arrow,
+.destination-card:focus-visible .link-arrow { transform: translateX(5px); }
+
+/* On a mouse, "See tours" slides up only when the card is pointed at. */
+@media (hover: hover) {
+  .destination-more {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .destination-card:hover .destination-more,
+  .destination-card:focus-visible .destination-more {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 .destination-text {
   position: absolute;
@@ -271,14 +315,40 @@ img {
 }
 
 .tour-card {
+  position: relative;
   display: flex;
+  transition: transform 0.35s, box-shadow 0.35s;
   flex-direction: column;
   overflow: hidden;
   border-radius: var(--corner-radius);
   background: white;
 }
 
-.tour-card img { height: 200px; }
+.tour-card:hover,
+.tour-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgb(11 42 99 / 16%);
+}
+
+.tour-card-photo { overflow: hidden; }
+
+.tour-card img {
+  height: 200px;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tour-card:hover img,
+.tour-card:focus-within img { transform: scale(1.07); }
+
+/* Stretches the link over the whole card. */
+.tour-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tour-card:hover .link-arrow,
+.tour-card:focus-within .link-arrow { transform: translateX(5px); }
 
 .tour-details {
   display: flex;
@@ -316,29 +386,72 @@ img {
 
 /* ========== How it works ========== */
 .step-list {
+  --step-size: 56px;
+  --step-gap: 40px;
+  --trail-time: 1.8s;
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  margin: 32px 0 0;
+  gap: var(--step-gap);
+  margin: 40px 0 0;
+  text-align: center;
   padding: 0;
   list-style: none;
   counter-reset: step;
 }
 
-.step-list li { counter-increment: step; }
+.step-list li {
+  position: relative; /* stays above the trail */
+  counter-increment: step;
+}
 
+/* The trail: a dotted line from the middle of the first step to the middle of the last. */
+.step-list::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--step-size) / 2 - 2px);
+  left: calc((100% - 2 * var(--step-gap)) / 6);
+  right: calc((100% - 2 * var(--step-gap)) / 6);
+  height: 4px;
+  background: radial-gradient(circle, var(--color-accent) 2px, transparent 2.5px) 0 50% / 14px 4px repeat-x;
+  transform-origin: left;
+  transition: transform var(--trail-time) cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+/* Each step number sits in a circle that lights up when the trail reaches it. */
 .step-list li::before {
   content: counter(step);
-  display: block;
-  margin-bottom: 8px;
-  color: var(--color-accent);
-  font-size: 3rem;
+  display: grid;
+  place-items: center;
+  width: var(--step-size);
+  height: var(--step-size);
+  margin: 0 auto 16px;
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
+  color: white;
+  background: var(--color-accent);
+  font-size: 1.5rem;
   font-weight: 800;
   line-height: 1;
+  box-shadow: 0 0 0 8px white; /* a gap in the trail around each circle */
+  transition: color 0.4s, background 0.4s, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.step-list li:nth-child(2)::before { transition-delay: calc(var(--trail-time) / 2); }
+.step-list li:nth-child(3)::before { transition-delay: var(--trail-time); }
+
+/* Before the list scrolls into view: no trail yet, and the circles are hollow. */
+.step-list.reveal-pending::before { transform: scaleX(0); }
+
+.step-list.reveal-pending li::before {
+  color: var(--color-accent);
+  background: white;
+  transform: scale(0.85);
 }
 
 .step-list p {
-  margin-top: 6px;
+  max-width: 22em;
+  margin: 6px auto 0;
   color: var(--color-text-soft);
 }
 
@@ -696,7 +809,40 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .step-list { gap: 28px; }
+  /* On phones the steps stack, and the trail runs down the left side. */
+  .step-list {
+    --step-gap: 32px;
+    text-align: left;
+  }
+
+  .step-list li {
+    min-height: var(--step-size);
+    padding-left: calc(var(--step-size) + 20px);
+  }
+
+  .step-list li::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+  }
+
+  .step-list::before {
+    top: calc(var(--step-size) / 2);
+    bottom: calc(var(--step-size) / 2);
+    left: calc(var(--step-size) / 2 - 2px);
+    right: auto;
+    width: 4px;
+    height: auto;
+    background-size: 4px 14px;
+    background-repeat: repeat-y;
+    background-position: 50% 0;
+    transform-origin: top;
+  }
+
+  .step-list.reveal-pending::before { transform: scaleY(0); }
+
+  .step-list p { margin-left: 0; }
 
   .price-box { position: static; }
 
@@ -707,8 +853,37 @@ img {
   }
 }
 
+/* ========== Scroll reveal (see ScrollReveal.tsx) ========== */
+/* Only ever set by the script, for things still below the screen. */
+.reveal-pending:not([data-reveal="trail"]) { opacity: 0; }
+
 /* Respect visitors who turn off animations on their device. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .destination-card img { transition: none; }
+  .step-list::before,
+  .step-list li::before,
+  .button,
+  .link-arrow,
+  .destination-card,
+  .destination-card img,
+  .destination-more,
+  .tour-card,
+  .tour-card img {
+    transition: none;
+  }
+
+  .button:hover,
+  .destination-card:hover,
+  .destination-card:focus-visible,
+  .tour-card:hover,
+  .tour-card:focus-within {
+    transform: none;
+  }
+
+  .destination-card:hover img,
+  .destination-card:focus-visible img,
+  .tour-card:hover img,
+  .tour-card:focus-within img {
+    transform: none;
+  }
 }

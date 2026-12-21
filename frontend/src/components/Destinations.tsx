@@ -8,7 +8,7 @@ export function Destinations({ destinations }: { destinations: Destination[] }) 
   return (
     <section className="section" id="destinations">
       <div className="container">
-        <h2>Places to start</h2>
+        <h2 data-reveal>Places to start</h2>
         {destinations.length === 0 && (
           <p className="section-note">Destinations can’t be shown right now. Please try again soon.</p>
         )}
@@ -19,6 +19,7 @@ export function Destinations({ destinations }: { destinations: Destination[] }) 
             return (
               <Link
                 className="destination-card"
+                data-reveal
                 href={`/destinations/${destination.slug}`}
                 key={destination.id}
               >
@@ -32,6 +33,9 @@ export function Destinations({ destinations }: { destinations: Destination[] }) 
                 <span className="destination-text">
                   <strong>{destination.name}</strong>{" "}
                   {destination.best_season && `Best ${destination.best_season}`}
+                  <span className="destination-more" aria-hidden="true">
+                    See tours <span className="link-arrow">→</span>
+                  </span>
                 </span>
               </Link>
             );

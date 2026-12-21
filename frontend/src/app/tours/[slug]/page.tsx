@@ -61,7 +61,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
             {tour.summary && <p className="detail-lead">{tour.summary}</p>}
 
             {tour.highlights.length > 0 && (
-              <div className="detail-block">
+              <div data-reveal className="detail-block">
                 <h2>Highlights</h2>
                 <ul className="tick-list">
                   {tour.highlights.map((highlight) => (
@@ -72,7 +72,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
             )}
 
             {tour.itinerary.length > 0 && (
-              <div className="detail-block">
+              <div data-reveal className="detail-block">
                 <h2>Day by day</h2>
                 <ol className="itinerary">
                   {tour.itinerary.map((day) => (
@@ -93,7 +93,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
             )}
 
             {(tour.inclusions.length > 0 || tour.exclusions.length > 0) && (
-              <div className="detail-block included-columns">
+              <div data-reveal className="detail-block included-columns">
                 <div>
                   <h2>Included</h2>
                   <ul className="tick-list">
@@ -147,7 +147,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
 
 function Reviews({ reviews }: { reviews: Review[] }) {
   return (
-    <div className="detail-block">
+    <div data-reveal className="detail-block">
       <h2>What travellers say</h2>
       <ul className="review-list">
         {reviews.map((review) => {
