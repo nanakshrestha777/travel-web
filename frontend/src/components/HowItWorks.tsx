@@ -3,7 +3,8 @@ export function HowItWorks() {
     <section className="section" id="how-it-works">
       <div className="container">
         <h2 data-reveal>How it works</h2>
-        <ol className="step-list">
+        {/* A dotted trail draws itself from step to step when the list scrolls into view. */}
+        <ol className="step-list" data-reveal="trail">
           <li data-reveal>
             <h3>Choose a tour</h3>
             <p>Search by place and trip length, and compare prices before you talk to anyone.</p>
