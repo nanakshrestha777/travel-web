@@ -9,7 +9,7 @@
 #>
 
 [CmdletBinding()]
-param(
+param(l
     [switch]$Seed,
     [switch]$RunTests,
     [string]$DatabaseUrl = $env:DATABASE_URL,

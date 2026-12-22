@@ -2,6 +2,7 @@
 
 import { getTourDetail } from "@/lib/api";
 import { contactChoices, todayInNepal, type EnquiryFields, type EnquiryState } from "@/lib/enquiry";
+import { visitorHeaders } from "@/lib/visitor";
 
 const apiUrl = process.env.API_URL ?? "http://localhost:4000/api/v1";
 
@@ -130,7 +131,7 @@ export async function sendEnquiry(_previous: EnquiryState, form: FormData): Prom
   try {
     const response = await fetch(`${apiUrl}/enquiries`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await visitorHeaders()) },
       body: JSON.stringify(body),
       cache: "no-store",
       signal: AbortSignal.timeout(8000),

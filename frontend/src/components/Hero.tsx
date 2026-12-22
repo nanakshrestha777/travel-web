@@ -7,13 +7,24 @@ type HeroProps = {
   search: TourSearch;
 };
 
+// Promises we already keep on every trip. Shown under the search to take the worry out of asking.
+const promises = ["Pay only after your trip is confirmed", "Answer within one working day", "Planned by a team in Nepal"];
+
 export function Hero({ destinations, search }: HeroProps) {
   return (
     <section className="hero">
       <div className="container hero-content">
-        <h1>Where in Nepal do you want to go?</h1>
-        <p>Find a guided trip to the lakes, jungle, tea hills or high desert.</p>
+        <p className="eyebrow eyebrow-light">Namaste · Trips across Nepal</p>
+        <h1>
+          Wake up to the <em>Himalayas</em>
+        </h1>
+        <p className="hero-lead">Lakes, jungle, tea hills and high desert. Tell us what you love and we plan the rest.</p>
         <TourSearchForm destinations={destinations} search={search} />
+        <ul className="promise-list">
+          {promises.map((promise) => (
+            <li key={promise}>{promise}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

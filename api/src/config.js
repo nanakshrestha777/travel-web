@@ -23,6 +23,10 @@ if (isProd && /change_me/i.test(jwtSecret)) {
   throw new Error('JWT_SECRET still has the placeholder value; set a real secret');
 }
 
+// Shared with the website so it can pass on its visitors' addresses for rate limits (see lib/clientIp.js).
+const websiteSecret = env.WEBSITE_SECRET ?? '';
+if (websiteSecret && websiteSecret.length < 32) throw new Error('WEBSITE_SECRET must be at least 32 characters');
+
 export const config = {
   env: env.NODE_ENV ?? 'development',
   isProd,
@@ -37,4 +41,5 @@ export const config = {
   // Set to the number of reverse proxies in front of the API so rate limits see real client IPs.
   trustProxy: Number(env.TRUST_PROXY ?? 0),
   proposalExpiryHours: Number(env.PROPOSAL_EXPIRY_HOURS ?? 72),
+  websiteSecret,
 };

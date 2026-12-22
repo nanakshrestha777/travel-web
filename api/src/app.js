@@ -4,6 +4,7 @@ import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import { config } from './config.js';
 import { query } from './db.js';
+import { rateLimitKey } from './lib/clientIp.js';
 import { HttpError, errorHandler } from './lib/errors.js';
 import auth from './routes/auth.js';
 import catalog from './routes/catalog.js';
@@ -16,6 +17,7 @@ const limiter = (limit, windowMinutes) => rateLimit({
   windowMs: windowMinutes * 60_000,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
+  keyGenerator: rateLimitKey,
   skip: () => config.isTest,
   handler: (req, res) => res.status(429).json({ error: { code: 'rate_limited', message: 'Too many requests; try again later' } }),
 });
