@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ApiProblem } from "@/components/ApiProblem";
 import { PageBanner } from "@/components/PageBanner";
+import { QuoteAnswer } from "@/components/QuoteAnswer";
 import { formatPrice } from "@/lib/format";
 import { getProposal, type Proposal } from "@/lib/proposal";
 
@@ -39,6 +40,7 @@ export default async function ProposalPage({ params }: PageProps<"/proposals/[to
             <StatusNote proposal={proposal} />
             <DayByDay proposal={proposal} />
             <Included proposal={proposal} />
+            {proposal.status === "QUOTE_SENT" && !proposal.is_expired && <QuoteAnswer token={token} />}
           </div>
           <PriceSummary proposal={proposal} />
         </div>

@@ -810,6 +810,41 @@ img {
 
 .quote-totals dd { text-align: right; }
 
+.quote-answer {
+  padding: 28px;
+  border: 1px solid #d6deeb;
+  border-radius: var(--corner-radius);
+}
+
+.quote-answer h2 { margin-bottom: 20px; }
+
+.quote-changes {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #d6deeb;
+}
+
+.quote-changes summary {
+  padding: 8px 0;
+  color: var(--color-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quote-changes form { margin-top: 16px; }
+
+.button-quiet {
+  color: var(--color-dark);
+  border-color: var(--color-dark);
+  background: white;
+}
+
+.button-quiet:hover {
+  color: white;
+  border-color: var(--color-dark);
+  background: var(--color-dark);
+}
+
 .quote-lines li span:last-child {
   font-weight: 600;
   white-space: nowrap;
