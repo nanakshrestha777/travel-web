@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { isProposalToken } from "@/lib/proposal";
+import { visitorHeaders } from "@/lib/visitor";
 
 const apiUrl = process.env.API_URL ?? "http://localhost:4000/api/v1";
 
@@ -18,7 +19,7 @@ async function sendAnswer(token: string, action: "approve" | "request-changes", 
   try {
     const response = await fetch(`${apiUrl}/proposals/shared/${token}/${action}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await visitorHeaders()) },
       body: JSON.stringify(body),
       cache: "no-store",
       signal: AbortSignal.timeout(8000),

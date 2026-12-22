@@ -1,6 +1,8 @@
 // Loads a trip quote (the API calls it a "proposal") with the private link sent to a traveller.
 // This code runs only on the website's server. The link token is never sent to the browser's scripts.
 
+import { visitorHeaders } from "./visitor";
+
 const apiUrl = process.env.API_URL ?? "http://localhost:4000/api/v1";
 
 // The API makes each token from 32 random bytes written in base64url: always 43 letters,
@@ -67,6 +69,7 @@ export async function getProposal(token: string): Promise<Proposal | "missing" |
 
   try {
     const response = await fetch(`${apiUrl}/proposals/shared/${token}`, {
+      headers: await visitorHeaders(),
       cache: "no-store", // private to one traveller: never keep a copy
       signal: AbortSignal.timeout(5000),
     });
