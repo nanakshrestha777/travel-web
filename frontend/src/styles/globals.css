@@ -778,6 +778,43 @@ img {
 
 .form-done p { margin-top: 12px; }
 
+/* ========== Trip quote page ========== */
+.quote-note {
+  margin-bottom: 28px;
+  padding: 16px 20px;
+  border-left: 4px solid var(--color-dark);
+  border-radius: var(--corner-radius);
+  background: var(--color-tinted);
+  font-weight: 600;
+}
+
+.quote-note-good {
+  border-left-color: #1a7f45;
+  background: #e8f6ee;
+}
+
+.quote-lines {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 0 0 16px;
+  border-bottom: 1px solid #d6deeb;
+  list-style: none;
+}
+
+.quote-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.quote-totals dd { text-align: right; }
+
+.quote-lines li span:last-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 /* Keeps the robot trap off screen without hiding it from robots. */
 .trap {
   position: absolute;
