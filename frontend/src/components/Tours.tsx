@@ -32,7 +32,10 @@ export function Tours({ tours, search }: ToursProps) {
     <section className="section section-tinted" id="tours">
       <div className="container">
         <div className="section-heading" data-reveal>
-          <h2>Popular tours</h2>
+          <div>
+            <p className="eyebrow">Ready-made trips</p>
+            <h2>Popular tours</h2>
+          </div>
           {isSearching && (
             <Link className="text-link" href="/#tours">
               Show all tours

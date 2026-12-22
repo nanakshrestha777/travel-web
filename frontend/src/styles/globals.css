@@ -1,13 +1,21 @@
 /* ========== Colours: change the brand look here ========== */
+/* Deep blue feels safe and trustworthy, warm cream feels relaxed, crimson (from the
+   flag of Nepal) is kept for the one thing we ask people to do, and marigold gold
+   adds the feeling of a festival. */
 :root {
-  --color-text: #14213a;
-  --color-text-soft: #4d5970;
-  --color-background: #ffffff;
-  --color-tinted: #eaf1fb;
-  --color-dark: #0b2a63;
-  --color-accent: #c8102e;
-  --color-accent-hover: #a30d25;
-  --corner-radius: 10px;
+  --color-text: #1b2436;
+  --color-text-soft: #5a6478;
+  --color-background: #fffdf9;
+  --color-tinted: #f6efe4;
+  --color-dark: #0f2747;
+  --color-accent: #d62839;
+  --color-accent-hover: #b51f2f;
+  --color-gold: #f2a93b;
+  --color-gold-soft: #fdf0d8;
+  --color-line: #e8e0d3;
+  --corner-radius: 14px;
+  --shadow-soft: 0 10px 30px rgb(15 39 71 / 8%);
+  --shadow-lift: 0 22px 44px rgb(15 39 71 / 16%);
 }
 
 /* ========== Basics ========== */
@@ -24,7 +32,7 @@ body {
   margin: 0;
   color: var(--color-text);
   background: var(--color-background);
-  font-family: "Segoe UI", Ubuntu, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body), "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 17px;
   line-height: 1.55;
 }
@@ -34,9 +42,38 @@ h1, h2, h3, p {
 }
 
 h1, h2 {
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   text-wrap: balance;
+}
+
+h1 em, h2 em {
+  color: var(--color-gold);
+  font-style: italic;
+}
+
+/* A small label above a heading that says what the section is about. */
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow-light { color: var(--color-gold); }
+
+.section-intro { max-width: 40em; }
+.section-intro .section-note { margin-top: 10px; font-size: 1.05rem; }
+
+/* The five colours of Tibetan prayer flags, seen all over the hills of Nepal. */
+.prayer-flags {
+  height: 5px;
+  background: linear-gradient(90deg,
+    #2f6fd6 0 20%, #ffffff 20% 40%, #d62839 40% 60%, #1f9d55 60% 80%, #f2c230 80% 100%);
 }
 
 h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
@@ -69,9 +106,9 @@ img {
 .button {
   display: inline-block;
   transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
-  padding: 13px 24px;
+  padding: 13px 26px;
   border: 2px solid var(--color-accent);
-  border-radius: var(--corner-radius);
+  border-radius: 999px;
   color: white;
   background: var(--color-accent);
   font: inherit;
@@ -97,8 +134,23 @@ img {
 }
 
 .button-outline {
-  border-color: white;
+  border-color: rgb(255 255 255 / 70%);
   background: transparent;
+}
+
+.button-small { padding: 8px 18px; font-size: 0.95rem; }
+
+.button-gold {
+  border-color: var(--color-gold);
+  color: var(--color-dark);
+  background: var(--color-gold);
+}
+
+.button-gold:hover {
+  border-color: #ffbd57;
+  color: var(--color-dark);
+  background: #ffbd57;
+  box-shadow: 0 8px 20px rgb(242 169 59 / 35%);
 }
 
 .button-outline:hover {
@@ -129,7 +181,9 @@ img {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: white;
+  border-bottom: 1px solid var(--color-line);
+  background: rgb(255 253 249 / 92%);
+  backdrop-filter: blur(10px);
 }
 
 .header-content {
@@ -141,33 +195,43 @@ img {
 }
 
 .logo {
-  color: var(--color-accent);
-  font-size: 1.5rem;
-  font-weight: 800;
+  color: var(--color-dark);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
 }
 
+.logo span { color: var(--color-accent); }
+.logo-light { color: white; }
+.logo-light span { color: var(--color-gold); }
+
 .main-menu {
   display: flex;
+  align-items: center;
   gap: 28px;
 }
 
-.main-menu a {
+.main-menu a:not(.button) {
   padding: 10px 0;
   white-space: nowrap;
   font-weight: 600;
   text-decoration: none;
 }
 
-.main-menu a:hover { color: var(--color-accent); }
+.main-menu a:not(.button):hover { color: var(--color-accent); }
+.main-menu .button { color: white; }
 
 /* ========== Hero ========== */
+/* The dark shade at the bottom keeps the white text easy to read on any photo. */
 .hero {
   display: flex;
-  min-height: min(720px, 88vh);
+  min-height: min(760px, 90vh);
   color: white;
-  background: #0d4aa0 url("/images/hero-annapurna.jpg") center / cover;
+  background:
+    linear-gradient(180deg, rgb(15 39 71 / 55%) 0%, rgb(15 39 71 / 10%) 35%, rgb(15 39 71 / 75%) 100%),
+    #0d4aa0 url("/images/hero-annapurna.jpg") center / cover;
 }
 
 .hero-content {
@@ -177,12 +241,35 @@ img {
   padding-bottom: 40px;
 }
 
-.hero h1 { max-width: 15em; }
+.hero h1 {
+  max-width: 12em;
+  font-size: clamp(2.6rem, 7vw, 4.8rem);
+  text-shadow: 0 2px 24px rgb(0 0 0 / 25%);
+}
 
-.hero p {
-  max-width: 34em;
-  margin-top: 14px;
-  font-size: 1.15rem;
+.hero-lead {
+  max-width: 32em;
+  margin-top: 16px;
+  font-size: 1.2rem;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 30%);
+}
+
+/* Small promises under the search remove the worry before people ask. */
+.promise-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.promise-list li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--color-gold);
+  font-weight: 800;
 }
 
 .tour-search {
@@ -191,10 +278,11 @@ img {
   align-items: end;
   gap: 16px;
   margin-top: auto; /* pushes the search box to the bottom of the hero */
-  padding: 20px;
-  border-radius: var(--corner-radius);
+  padding: 22px;
+  border-radius: calc(var(--corner-radius) + 6px);
   color: var(--color-text);
   background: white;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 25%);
 }
 
 .form-field label {
@@ -289,8 +377,20 @@ img {
 
 .destination-text strong {
   display: block;
-  font-size: 1.5rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 600;
   line-height: 1.2;
+}
+
+.season {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 18%);
+  backdrop-filter: blur(4px);
+  font-size: 0.9rem;
 }
 
 /* ========== Tours ========== */
@@ -320,8 +420,10 @@ img {
   transition: transform 0.35s, box-shadow 0.35s;
   flex-direction: column;
   overflow: hidden;
+  border: 1px solid var(--color-line);
   border-radius: var(--corner-radius);
   background: white;
+  box-shadow: var(--shadow-soft);
 }
 
 .tour-card:hover,
@@ -330,10 +432,30 @@ img {
   box-shadow: 0 18px 36px rgb(11 42 99 / 16%);
 }
 
-.tour-card-photo { overflow: hidden; }
+.tour-card-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.chips {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--color-dark);
+  background: rgb(255 255 255 / 92%);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
 
 .tour-card img {
-  height: 200px;
+  height: 220px;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -373,10 +495,22 @@ img {
   padding-top: 12px;
 }
 
+.tour-price {
+  color: var(--color-text-soft);
+  font-size: 0.9rem;
+}
+
 .tour-price strong {
   display: block;
-  font-size: 1.35rem;
+  color: var(--color-dark);
+  font-size: 1.45rem;
   line-height: 1.2;
+}
+
+.tour-details h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
 }
 
 .tour-footer a {
@@ -433,7 +567,7 @@ img {
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1;
-  box-shadow: 0 0 0 8px white; /* a gap in the trail around each circle */
+  box-shadow: 0 0 0 8px var(--color-background); /* a gap in the trail around each circle */
   transition: color 0.4s, background 0.4s, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
@@ -456,17 +590,27 @@ img {
 }
 
 /* ========== Contact and footer ========== */
-.contact-content {
+/* A warm invitation card: deep blue with a soft glow of marigold. */
+.contact-card {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 28px;
+  padding: clamp(32px, 6vw, 64px);
+  border-radius: calc(var(--corner-radius) + 10px);
+  color: white;
+  background:
+    radial-gradient(circle at 90% 10%, rgb(242 169 59 / 35%), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgb(214 40 57 / 30%), transparent 50%),
+    var(--color-dark);
+  box-shadow: var(--shadow-lift);
 }
 
-.contact-content p {
+.contact-card p:not(.eyebrow) {
   max-width: 34em;
-  margin-top: 10px;
+  margin-top: 12px;
+  color: #dbe3f0;
 }
 
 .contact-links {
@@ -476,10 +620,37 @@ img {
 }
 
 .site-footer {
-  padding: 28px 0;
-  color: #d5dff0;
-  background: #071d46;
+  color: #c9d3e3;
+  background: #0b1d36;
   font-size: 0.95rem;
+}
+
+.site-footer a { color: white; }
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+  padding: 48px 0 32px;
+}
+
+.footer-columns > * {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-columns nav a,
+.footer-columns div a { text-decoration: none; }
+
+.footer-title {
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.footer-bottom {
+  padding: 20px 0 28px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
 }
 
 .site-footer summary {
@@ -872,6 +1043,9 @@ img {
     width: 100%;
     font-size: 0.92rem;
   }
+
+  .footer-columns { grid-template-columns: 1fr; }
+  .main-menu .button { display: none; } /* the hero and contact card carry this on phones */
 
   .tour-search,
   .step-list,

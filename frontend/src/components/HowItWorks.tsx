@@ -2,7 +2,10 @@ export function HowItWorks() {
   return (
     <section className="section" id="how-it-works">
       <div className="container">
-        <h2 data-reveal>How it works</h2>
+        <div className="section-intro" data-reveal>
+          <p className="eyebrow">No surprises</p>
+          <h2>How it works</h2>
+        </div>
         {/* A dotted trail draws itself from step to step when the list scrolls into view. */}
         <ol className="step-list" data-reveal="trail">
           <li data-reveal>
