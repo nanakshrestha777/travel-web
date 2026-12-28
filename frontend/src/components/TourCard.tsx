@@ -3,7 +3,9 @@ import Link from "next/link";
 import { getDestinationPhoto } from "@/data/destinationPhotos";
 import type { Tour } from "@/lib/api";
 import { capitalize, formatDays, formatGroupSize, formatPrice } from "@/lib/format";
+import { Rating } from "./Rating";
 
+// A photo with a few short lines under it, the way Airbnb and GetYourGuide show a trip.
 export function TourCard({ tour }: { tour: Tour }) {
   return (
     <article className="tour-card" data-reveal>
@@ -13,27 +15,27 @@ export function TourCard({ tour }: { tour: Tour }) {
           alt=""
           width={960}
           height={640}
-          sizes="(max-width: 760px) 100vw, 400px"
+          sizes="(max-width: 760px) 100vw, 300px"
         />
-        <p className="chips">
-          <span className="chip">{formatDays(tour.duration_days)}</span>
-          <span className="chip">{capitalize(tour.difficulty)}</span>
-        </p>
+        {tour.is_featured && <p className="tour-badge">Our pick</p>}
       </div>
       <div className="tour-details">
-        <p className="tour-facts">{formatGroupSize(tour)}</p>
-        <h3>{tour.title}</h3>
-        {tour.summary && <p>{tour.summary}</p>}
-        <div className="tour-footer">
-          <p className="tour-price">
-            From <strong>{formatPrice(tour.base_price_paisa, tour.currency)}</strong>
-            <span>per person</span>
-          </p>
+        <div className="tour-place">
+          <p className="tour-label">{tour.destination_name}</p>
+          <Rating average={tour.avg_rating} count={tour.review_count} />
+        </div>
+        <h3>
           {/* This link also covers the whole card, so the card can be clicked anywhere. */}
           <Link className="tour-card-link" href={`/tours/${tour.slug}`}>
-            See tour details <span className="link-arrow" aria-hidden="true">→</span>
+            {tour.title}
           </Link>
-        </div>
+        </h3>
+        <p className="tour-facts">
+          {formatDays(tour.duration_days)} · {capitalize(tour.difficulty)} · {formatGroupSize(tour)}
+        </p>
+        <p className="tour-price">
+          From <strong>{formatPrice(tour.base_price_paisa, tour.currency)}</strong> per person
+        </p>
       </div>
     </article>
   );

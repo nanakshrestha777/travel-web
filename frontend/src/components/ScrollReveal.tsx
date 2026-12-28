@@ -53,9 +53,6 @@ export function ScrollReveal() {
 function show(element: HTMLElement, delay: number) {
   element.dataset.revealed = "true";
   element.classList.remove("reveal-pending");
-  if (element.dataset.reveal === "trail") {
-    return; // the CSS draws this one itself once it is no longer pending
-  }
   element.animate(
     [
       { opacity: 0, transform: "translateY(28px)" },

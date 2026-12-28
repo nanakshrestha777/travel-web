@@ -1,7 +1,7 @@
 "use server";
 
 import { getTourDetail } from "@/lib/api";
-import { contactChoices, todayInNepal, type EnquiryFields, type EnquiryState } from "@/lib/enquiry";
+import { contactChoices, selfDriveNote, todayInNepal, type EnquiryFields, type EnquiryState } from "@/lib/enquiry";
 import { visitorHeaders } from "@/lib/visitor";
 
 const apiUrl = process.env.API_URL ?? "http://localhost:4000/api/v1";
@@ -31,6 +31,7 @@ function readForm(form: FormData): EnquiryFields {
     adult_count: readText(form, "adult_count", 3),
     child_count: readText(form, "child_count", 3),
     budget_npr: readText(form, "budget_npr", 12),
+    self_drive: readText(form, "self_drive", 3) === "yes" ? "yes" : "", // a ticked box sends "yes"
     special_needs: readText(form, "special_needs", 1500),
   };
 }
@@ -119,6 +120,7 @@ export async function sendEnquiry(_previous: EnquiryState, form: FormData): Prom
     adult_count: Number(values.adult_count),
     child_count: Number(values.child_count),
     budget_max_paisa: budget,
+    vehicle_pref: values.self_drive ? selfDriveNote : null,
     special_needs: notes.length > 0 ? notes.join("\n\n") : null,
     customer: {
       full_name: values.full_name,
