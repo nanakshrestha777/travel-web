@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { logOut } from "@/app/admin/actions";
 import { requireStaff, roleNames } from "@/lib/staff";
@@ -10,7 +11,10 @@ export default async function PanelLayout({ children }: { children: ReactNode })
     <>
       <div className="admin-bar">
         <div className="container admin-bar-content">
-          <p>
+          <nav className="admin-menu" aria-label="Staff menu">
+            <Link href="/admin/enquiries">Trip requests</Link>
+          </nav>
+          <p className="admin-who">
             <strong>{staff.full_name}</strong> · {roleNames[staff.role]}
           </p>
           <form action={logOut}>

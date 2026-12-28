@@ -1274,11 +1274,141 @@ img {
 
 .admin-bar-content {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 8px 20px;
   min-height: 56px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
+
+.admin-menu { display: flex; gap: 20px; font-weight: 700; }
+.admin-menu a:hover { color: var(--color-accent); }
+.admin-who { margin-left: auto; } /* pushes the name and Sign out to the right */
+
+.admin-page { padding-top: 40px; }
+.admin-page h1 { font-size: 2rem; }
+
+.admin-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* The search row above the list. */
+.admin-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin: 24px 0;
+}
+
+.admin-filter .form-field:first-child { flex: 1 1 240px; max-width: 380px; }
+
+.admin-filter input {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-field-line);
+  border-radius: 14px;
+  background: var(--color-tinted);
+  font: inherit;
+}
+
+.admin-empty {
+  padding: 32px;
+  border-radius: var(--corner-radius);
+  color: var(--color-text-soft);
+  background: var(--color-tinted);
+  text-align: center;
+}
+
+/* On a narrow screen the table scrolls sideways inside this box, the page does not. */
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--corner-radius);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+}
+
+.admin-table th {
+  color: var(--color-text-soft);
+  background: var(--color-tinted);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-table tbody tr:last-child td { border-bottom: 0; }
+.admin-table tbody tr:hover { background: var(--color-tinted); }
+.admin-table-link { color: var(--color-accent); font-weight: 700; }
+
+.admin-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 16px;
+  color: var(--color-text-soft);
+}
+
+.admin-pages p { margin-right: auto; }
+
+/* The small coloured label for where a request stands. */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-new { color: var(--color-accent-hover); background: #fdecee; }
+.status-busy { color: #7a5200; background: #fff3d1; }
+.status-good { color: var(--color-good); background: #e8f6ee; }
+.status-closed { color: var(--color-text-soft); background: var(--color-tinted); }
+
+.admin-detail { margin-top: 28px; }
+
+.admin-card {
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--corner-radius);
+}
+
+.admin-card h2 { font-size: 1.3rem; }
+.admin-card h3 { margin-bottom: 6px; font-size: 1rem; }
+.admin-card .fact-list { margin-bottom: 20px; }
+.admin-notes { white-space: pre-wrap; } /* keeps the customer's own line breaks */
+
+.admin-controls {
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+}
+
+.admin-controls .form-message { margin-bottom: 14px; padding: 10px 14px; font-size: 0.95rem; }
+.admin-controls .button { width: 100%; }
+.admin-steps { margin-top: 24px; }
+.form-message-good { color: var(--color-good); background: #e8f6ee; }
 
 /* Keeps the robot trap off screen without hiding it from robots. */
 .trap {
