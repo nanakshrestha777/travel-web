@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 };
 
 // Served from our own site, so visitors never contact Google.
-const displayFont = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const bodyFont = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 // The header and footer here appear on every page.
@@ -22,7 +21,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   await connection();
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${displayFont.variable} ${bodyFont.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={bodyFont.variable}>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to main content

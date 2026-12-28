@@ -23,6 +23,11 @@ export type Tour = {
   title: string;
   summary: string | null;
   destination_slug: string;
+  destination_name: string;
+  is_featured: boolean;
+  highlights: string[];
+  avg_rating: number | string; // sent as text on some pages, for example "4.50"
+  review_count: number | string;
   duration_days: number;
   difficulty: "easy" | "moderate" | "challenging" | "strenuous";
   min_group_size: number;
@@ -91,15 +96,11 @@ export type Review = {
 };
 
 export type TourDetail = Tour & {
-  destination_name: string;
   duration_nights: number | null;
   theme: string | null;
   best_season: string | null;
-  highlights: string[];
   inclusions: string[];
   exclusions: string[];
-  avg_rating: string; // the database sends this number as text, for example "4.50"
-  review_count: string;
   itinerary: ItineraryDay[];
   reviews: Review[];
 };

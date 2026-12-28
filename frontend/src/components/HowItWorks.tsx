@@ -1,13 +1,12 @@
 export function HowItWorks() {
   return (
-    <section className="section" id="how-it-works">
+    <section className="section section-tinted" id="how-it-works">
       <div className="container">
         <div className="section-intro" data-reveal>
-          <p className="eyebrow">No surprises</p>
           <h2>How it works</h2>
+          <p className="section-note">Three steps, and no payment until your trip is confirmed.</p>
         </div>
-        {/* A dotted trail draws itself from step to step when the list scrolls into view. */}
-        <ol className="step-list" data-reveal="trail">
+        <ol className="step-list">
           <li data-reveal>
             <h3>Choose a tour</h3>
             <p>Search by place and trip length, and compare prices before you talk to anyone.</p>

@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApiProblem } from "@/components/ApiProblem";
 import { PageBanner } from "@/components/PageBanner";
+import { Rating } from "@/components/Rating";
 import { getDestinationPhoto } from "@/data/destinationPhotos";
+import { promises } from "@/data/promises";
 import { getTourDetail, type Review } from "@/lib/api";
 import { capitalize, formatDays, formatGroupSize, formatPrice } from "@/lib/format";
 
@@ -43,6 +45,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
         <p className="page-banner-facts">
           {formatDays(tour.duration_days)} · {capitalize(tour.difficulty)} · {formatGroupSize(tour)}
         </p>
+        <Rating average={tour.avg_rating} count={tour.review_count} />
       </PageBanner>
 
       <section className="section">
@@ -138,9 +141,27 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
             <Link className="button" href={`/plan-trip?tour=${tour.slug}`}>
               Ask about this tour
             </Link>
+            {/* Answers "what am I signing up for?" right where the decision is made. */}
+            <p className="price-box-free">Free to ask. Nothing is booked yet.</p>
+            <ul className="tick-list reassure-list">
+              {promises.map((promise) => (
+                <li key={promise}>{promise}</li>
+              ))}
+            </ul>
           </aside>
         </div>
       </section>
+
+      {/* Phones only: the price box above sits far down the page there. */}
+      <div className="booking-bar">
+        <p className="booking-bar-price">
+          From <strong>{formatPrice(tour.base_price_paisa, tour.currency)}</strong>
+          Free to ask
+        </p>
+        <Link className="button" href={`/plan-trip?tour=${tour.slug}`}>
+          Ask about this tour
+        </Link>
+      </div>
     </>
   );
 }

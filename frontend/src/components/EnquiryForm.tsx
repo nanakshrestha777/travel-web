@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { sendEnquiry } from "@/app/plan-trip/actions";
+import { nextSteps } from "@/data/promises";
 import { contactChoices, type EnquiryFields, type EnquiryState } from "@/lib/enquiry";
 
 type EnquiryFormProps = {
@@ -19,13 +20,26 @@ export function EnquiryForm({ destinationNames, startValues, tourSlug, today }: 
   if (state.status === "sent") {
     return (
       <div className="form-done" role="status">
+        <p className="form-done-mark" aria-hidden="true">
+          ✓
+        </p>
         <h2>Thank you, we have your request</h2>
         {state.reference !== "received" && (
           <p>
-            Your reference is <strong>{state.reference}</strong>. Please keep it for when we contact you.
+            Your reference is <strong className="reference-code">{state.reference}</strong>. Please keep it for when we
+            contact you.
           </p>
         )}
         <p>A travel consultant will get back to you within one working day with a plan and price.</p>
+        {/* Step one is already done, so the visitor can see how close the trip is. */}
+        <ol className="next-steps next-steps-done">
+          {nextSteps.map((step) => (
+            <li key={step.title}>
+              <strong>{step.title}</strong>
+              <span>{step.text}</span>
+            </li>
+          ))}
+        </ol>
         <p className="page-actions">
           <Link className="button" href="/#tours">
             Keep browsing tours
@@ -57,6 +71,16 @@ export function EnquiryForm({ destinationNames, startValues, tourSlug, today }: 
 
   return (
     <form className="enquiry-form" action={formAction} noValidate>
+      {/* Showing the whole path first makes a form feel shorter and safer to start. */}
+      <ol className="next-steps" aria-label="What happens next">
+        {nextSteps.map((step) => (
+          <li key={step.title}>
+            <strong>{step.title}</strong>
+            <span>{step.text}</span>
+          </li>
+        ))}
+      </ol>
+
       {state.message && (
         <p className="form-message" role="alert">
           {state.message}
@@ -72,7 +96,10 @@ export function EnquiryForm({ destinationNames, startValues, tourSlug, today }: 
       </div>
 
       <fieldset>
-        <legend>Your trip</legend>
+        <legend>
+          <span className="legend-step">Step 1 of 2</span>
+          Your trip
+        </legend>
 
         <div className="form-field">
           <span className="field-label" id="destinations-label">
@@ -136,6 +163,27 @@ export function EnquiryForm({ destinationNames, startValues, tourSlug, today }: 
         </div>
 
         <div className="form-field">
+          <span className="field-label" id="self-drive-label">
+            Self-drive car rental <span className="optional">(optional)</span>
+          </span>
+          <div>
+            <label className="choice choice-single">
+              <input
+                type="checkbox"
+                name="self_drive"
+                value="yes"
+                defaultChecked={values.self_drive === "yes"}
+                aria-describedby="self-drive-hint"
+              />
+              I want to rent a car and drive it myself
+            </label>
+          </div>
+          <p className="field-hint" id="self-drive-hint">
+            Leave this empty and we arrange a car with a driver. To drive yourself you need a valid driving licence.
+          </p>
+        </div>
+
+        <div className="form-field">
           <label htmlFor="special_needs">
             Anything else we should know? <span className="optional">(optional)</span>
           </label>
@@ -144,7 +192,10 @@ export function EnquiryForm({ destinationNames, startValues, tourSlug, today }: 
       </fieldset>
 
       <fieldset>
-        <legend>How we reach you</legend>
+        <legend>
+          <span className="legend-step">Step 2 of 2 · almost done</span>
+          How we reach you
+        </legend>
 
         <div className="form-field">
           <label htmlFor="full_name">Full name</label>
@@ -178,10 +229,14 @@ export function EnquiryForm({ destinationNames, startValues, tourSlug, today }: 
         </div>
       </fieldset>
 
-      <p className="section-note">We use these details only to plan your trip. Sending this is free and doesn’t book anything.</p>
-      <button className="button" type="submit" disabled={isSending}>
-        {isSending ? "Sending…" : "Send my request"}
-      </button>
+      <div className="form-send">
+        <button className="button button-large" type="submit" disabled={isSending}>
+          {isSending ? "Sending…" : "Send my request"}
+        </button>
+        <p className="section-note">
+          Free, and it doesn’t book anything. We use these details only to plan your trip.
+        </p>
+      </div>
     </form>
   );
 }

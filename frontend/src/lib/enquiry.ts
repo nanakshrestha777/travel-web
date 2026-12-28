@@ -12,6 +12,7 @@ export type EnquiryFields = {
   adult_count: string;
   child_count: string;
   budget_npr: string;
+  self_drive: string; // "yes" when the visitor wants to rent a car and drive it themselves, otherwise empty
   special_needs: string;
 };
 
@@ -38,8 +39,12 @@ export const emptyEnquiry: EnquiryFields = {
   adult_count: "2",
   child_count: "0",
   budget_npr: "",
+  self_drive: "",
   special_needs: "",
 };
+
+// The travel trade's name for hiring a car without a driver. Staff see this on the enquiry.
+export const selfDriveNote = "Self-drive car rental";
 
 // Today's date in Nepal as YYYY-MM-DD, whatever time zone the server or browser uses.
 export function todayInNepal(): string {

@@ -15,7 +15,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
     <>
       <Hero destinations={destinations} search={search} />
       <Destinations destinations={destinations} />
-      <Tours tours={tours} search={search} />
+      <Tours tours={tours} destinations={destinations} search={search} />
       <HowItWorks />
       <Contact />
     </>
